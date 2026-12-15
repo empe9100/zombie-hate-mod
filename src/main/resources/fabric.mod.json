@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "zombiehate",
+  "version": "${version}",
+  "name": "Zombie Hate",
+  "description": "Any zombie that gets spawned is instantly killed, and a sign is left behind saying \"We dont like zombies\".",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "*",
+  "mixins": ["zombiehate.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21"
+  }
+}
