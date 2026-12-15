@@ -3,7 +3,7 @@ package com.example.zombiehate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.RotationSegment;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -30,8 +30,9 @@ public final class ZombieSmiter {
     }
 
     private static void placeSign(ServerLevel level, BlockPos origin, float yaw) {
+        int rotation = Mth.floor((yaw + 180.0F) * 16.0F / 360.0F + 0.5F) & 15;
         BlockState sign = Blocks.OAK_SIGN.defaultBlockState()
-                .setValue(StandingSignBlock.ROTATION, RotationSegment.convertToSegment(yaw + 180.0F));
+                .setValue(StandingSignBlock.ROTATION, rotation);
 
         // Try the zombie's own block first, then search a few blocks down for ground.
         for (int dy = 1; dy >= -5; dy--) {
